@@ -20,7 +20,11 @@
     "address": "Nováčany 145 · Hýľov 157",
     "copyright_suffix": "BIO Resort Zlatý Hýľ — unabhängige Fan-Website.",
     "privacy": "Datenschutz",
-    "official_label": "Offizielle Website:"
+    "official_label": "Offizielle Website:",
+    "social_heading": "Folgen Sie uns",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_tripadvisor": "Tripadvisor"
   },
   "pages": {
     "home": {
@@ -42,6 +46,11 @@
       "hotel_card_text": "35 Zimmer und Apartments, Betten von Hästens und Hypnos, Hallenbad, Saunen, Whirlpool und Fitness. À-la-carte-Restaurant auf Basis von Bioprodukten vom eigenen Hof.",
       "hotel_tags": ["Wellness & Spa", "Bio-Frühstück", "Restaurant", "Entspannung"],
       "hotel_cta": "Mehr über Hotel & Wellness",
+      "farmpark_card_title": "BIO Farm Park",
+      "farmpark_card_text": "Der dritte Teil der Zlatý-Hýľ-Familie — ein Freizeit- und Erlebnispark. Details vorerst auf der eigenen Website biofarmpark.sk.",
+      "farmpark_tags": ["Eigene Marke", "Familien mit Kindern"],
+      "farmpark_cta": "Zu biofarmpark.sk",
+      "farmpark_url": "https://biofarmpark.sk",
       "stats": [
         {"num": "2006", "label": "Jahr des Beitritts zum Programm für ökologischen Landbau"},
         {"num": "520 ha", "label": "Eigenes Land mit Schwerpunkt Tierproduktion"},
@@ -57,13 +66,16 @@
       ],
       "quote": "Unser Ziel ist es, dass jeder Gast nicht nur ein Erlebnis, sondern auch den Geschmack echter, ehrlicher Lebensmittel vom Hof mit nach Hause nimmt.",
       "locations_eyebrow": "Wo Sie uns finden",
-      "locations_h2": "Zwei Standorte im Slowakischen Erzgebirge",
+      "locations_h2": "Drei Standorte im Bezirk Košice-okolie",
       "loc_farm_title": "BIO Bauernhof & Pension",
-      "loc_farm_address": "Nováčany 145",
+      "loc_farm_address": "Nováčany 145, Bezirk Košice-okolie",
       "loc_farm_note": "Unterkunft ab 35 € / Person, Frühstück 9 € / Person.",
       "loc_hotel_title": "BIO Hotel & Wellness",
-      "loc_hotel_address": "Hýľov 157",
-      "loc_hotel_note": "Voll ausgestattete Zimmer und Apartments, Wellness im Zimmerpreis inbegriffen.",
+      "loc_hotel_address": "Hýľov 157, Bezirk Košice-okolie",
+      "loc_hotel_note": "Nur 10 km vom Biohof entfernt — voll ausgestattete Zimmer und Apartments, Wellness im Zimmerpreis inbegriffen.",
+      "loc_farmpark_title": "BIO Farm Park",
+      "loc_farmpark_address": "biofarmpark.sk",
+      "loc_farmpark_note": "Freizeit- und Erlebnispark — eigene Website biofarmpark.sk.",
       "loc_link": "Details ansehen →"
     },
     "about": {
@@ -126,11 +138,13 @@
     },
     "hotel": {
       "title": "BIO Hotel & Wellness — BIO Resort Zlatý Hýľ",
-      "description": "BIO Hotel & Wellness Zlatý Hýľ in Hýľov — 35 Zimmer, Betten von Hästens und Hypnos, Hallenbad, Saunen, Whirlpool, Fitness und ein À-la-carte-Restaurant auf Basis von Bioprodukten.",
-      "hero_eyebrow": "Hýľov 157",
+      "description": "Nur 10 km vom Biohof entfernt, das luxuriöse Bio Hotel & Wellness Zlatý Hýľ**** — voll ausgestattete Zimmer und Apartments, À-la-carte-Restaurant, Lobby-Bar, Weinbar, Fitness.",
+      "hero_eyebrow": "Hýľov 157, Bezirk Košice-okolie",
       "hero_h1": "BIO Hotel & Wellness — Ruhe inmitten des Waldes",
-      "hero_lead": "Umgeben von den Wäldern des Slowakischen Erzgebirges, nur 16 km von Košice entfernt. 35 Zimmer und Apartments verschiedener Kategorien, ein Wellnessbereich und ein Restaurant auf Basis von Bioprodukten vom eigenen Hof.",
+      "hero_lead": "Nur 10 km vom Biohof entfernt, umgeben von den Wäldern des Slowakischen Erzgebirges. Voll ausgestattete Zimmer und Apartments, À-la-carte-Restaurant, Lobby-Bar, Weinbar, Fitness und ein Wellnessbereich auf Basis von Bioprodukten vom eigenen Hof.",
       "cta_book": "Aufenthalt buchen",
+      "cta_wellness": "Wellness buchen",
+      "cta_gift": "Geschenkgutschein kaufen",
       "stay_eyebrow": "Unterkunft",
       "stay_h2": "35 Zimmer und Apartments für erholsamen Schlaf",
       "stay_p": "Alle Zimmer und Apartments sind voll ausgestattet und bieten erholsamen Schlaf auf hochwertigen Betten der Marken Hästens und Hypnos. Ein reichhaltiges Bio-Frühstücksbuffet und uneingeschränkter Zugang zum Wellness- & Spa- sowie Fitnessbereich sind im Aufenthalt inbegriffen.",

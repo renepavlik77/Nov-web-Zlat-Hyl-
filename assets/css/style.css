@@ -343,6 +343,9 @@ section { padding: 4rem 0; }
 .media-gastro {
   background: linear-gradient(135deg, #c8a24a, #8a6a4c);
 }
+.media-farmpark {
+  background: linear-gradient(135deg, #6d8f5a, #c8a24a);
+}
 
 .property-body {
   padding: 1.6rem;

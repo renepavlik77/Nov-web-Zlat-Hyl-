@@ -20,7 +20,11 @@
     "address": "Nováčany 145 · Hýľov 157",
     "copyright_suffix": "BIO Resort Zlatý Hýľ — independent fan-made website.",
     "privacy": "Privacy Policy",
-    "official_label": "Official website:"
+    "official_label": "Official website:",
+    "social_heading": "Follow us",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_tripadvisor": "Tripadvisor"
   },
   "pages": {
     "home": {
@@ -42,6 +46,11 @@
       "hotel_card_text": "35 rooms and apartments, Hästens and Hypnos beds, indoor pool, saunas, jacuzzi and fitness. À la carte restaurant based on organic produce from our own farm.",
       "hotel_tags": ["Wellness & Spa", "Organic breakfast", "Restaurant", "Relaxation"],
       "hotel_cta": "More about the hotel & wellness",
+      "farmpark_card_title": "BIO Farm Park",
+      "farmpark_card_text": "The third part of the Zlatý Hýľ family — a family activity park. For now, see the separate site biofarmpark.sk for details.",
+      "farmpark_tags": ["Separate brand", "Families with children"],
+      "farmpark_cta": "Go to biofarmpark.sk",
+      "farmpark_url": "https://biofarmpark.sk",
       "stats": [
         {"num": "2006", "label": "Year we joined the organic farming programme"},
         {"num": "520 ha", "label": "Own land, focused on livestock production"},
@@ -57,13 +66,16 @@
       ],
       "quote": "Our goal is for every guest to take home not just an experience, but the taste of real, honest food from the farm.",
       "locations_eyebrow": "Where to find us",
-      "locations_h2": "Two locations in the Slovak Ore Mountains",
+      "locations_h2": "Three locations in the Košice-okolie district",
       "loc_farm_title": "BIO Farm & Guesthouse",
-      "loc_farm_address": "Nováčany 145",
+      "loc_farm_address": "Nováčany 145, Košice-okolie district",
       "loc_farm_note": "Accommodation from €35 / person, breakfast €9 / person.",
       "loc_hotel_title": "BIO Hotel & Wellness",
-      "loc_hotel_address": "Hýľov 157",
-      "loc_hotel_note": "Fully equipped rooms and apartments, wellness included in the room rate.",
+      "loc_hotel_address": "Hýľov 157, Košice-okolie district",
+      "loc_hotel_note": "Just 10 km from the Bio farm — fully equipped rooms and apartments, wellness included in the room rate.",
+      "loc_farmpark_title": "BIO Farm Park",
+      "loc_farmpark_address": "biofarmpark.sk",
+      "loc_farmpark_note": "A family activity park — see the separate site biofarmpark.sk.",
       "loc_link": "View details →"
     },
     "about": {
@@ -126,11 +138,13 @@
     },
     "hotel": {
       "title": "BIO Hotel & Wellness — BIO Resort Zlatý Hýľ",
-      "description": "BIO Hotel & Wellness Zlatý Hýľ in Hýľov — 35 rooms, Hästens and Hypnos beds, indoor pool, saunas, jacuzzi, fitness and an à la carte restaurant based on organic produce.",
-      "hero_eyebrow": "Hýľov 157",
+      "description": "Just 10 km from the Bio farm, the luxury Bio Hotel & Wellness Zlatý Hýľ**** — fully equipped rooms and apartments, à la carte restaurant, lobby bar, wine bar, fitness.",
+      "hero_eyebrow": "Hýľov 157, Košice-okolie district",
       "hero_h1": "BIO Hotel & Wellness — peace amid the forest",
-      "hero_lead": "Surrounded by the forests of the Slovak Ore Mountains, just 16 km from Košice. 35 rooms and apartments of various categories, a wellness area and a restaurant built on organic produce from our own farm.",
+      "hero_lead": "Just 10 km from the Bio farm, surrounded by the forests of the Slovak Ore Mountains. Fully equipped rooms and apartments, à la carte restaurant, lobby bar, wine bar, fitness and a wellness area built on organic produce from our own farm.",
       "cta_book": "Book Your Stay",
+      "cta_wellness": "Book Wellness",
+      "cta_gift": "Buy a Gift Voucher",
       "stay_eyebrow": "Accommodation",
       "stay_h2": "35 rooms and apartments for quality sleep",
       "stay_p": "All rooms and apartments are fully equipped and offer quality sleep on luxury Hästens and Hypnos beds. A rich organic breakfast buffet and unlimited access to the wellness & spa and fitness area are included with every stay.",

@@ -52,6 +52,12 @@ RESERVATION_HOTEL_URL = None   # napr. priamy rezervačný systém hotela
 CONTACT_PHONES = ["+421911845006", "+421904777001"]
 CONTACT_EMAIL = "info@zlatyhyl.sk"
 
+# Potvrdené odkazy na sociálne siete. Instagram/Tripadvisor zatiaľ nepotvrdené —
+# TODO: doplniť presné URL, kým nie sú isté, nezobrazujú sa (aby sme nesmerovali na zlý profil).
+SOCIAL_FACEBOOK_URL = "https://www.facebook.com/biohotelwellnesszlatyhyl/"
+SOCIAL_INSTAGRAM_URL = None
+SOCIAL_TRIPADVISOR_URL = None
+
 
 def load_languages():
     langs = {}
@@ -173,12 +179,23 @@ def render_footer(lang, c):
     f = c["footer"]
     nav = c["nav"]
     phone_links = "".join(f'<li><a href="tel:{p}">{p}</a></li>' for p in CONTACT_PHONES)
+    social_links = []
+    if SOCIAL_FACEBOOK_URL:
+        social_links.append(f'<a href="{SOCIAL_FACEBOOK_URL}" target="_blank" rel="noopener">{esc(f["social_facebook"])}</a>')
+    if SOCIAL_INSTAGRAM_URL:
+        social_links.append(f'<a href="{SOCIAL_INSTAGRAM_URL}" target="_blank" rel="noopener">{esc(f["social_instagram"])}</a>')
+    if SOCIAL_TRIPADVISOR_URL:
+        social_links.append(f'<a href="{SOCIAL_TRIPADVISOR_URL}" target="_blank" rel="noopener">{esc(f["social_tripadvisor"])}</a>')
+    social_html = ""
+    if social_links:
+        social_html = f'<p style="margin-top:0.8rem;">{esc(f["social_heading"])}: {" · ".join(social_links)}</p>'
     return f"""<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand" style="color:#f8f4ea"><span class="brand-mark">ZH</span><span>BIO Resort<br><small style="color:#c8a24a">ZLATÝ HÝĽ</small></span></a>
         <p>{esc(f['tagline'])}</p>
+        {social_html}
       </div>
       <div>
         <h4>{esc(f['nav_heading'])}</h4>
@@ -280,7 +297,7 @@ def render_home(lang, c):
       <h2>{esc(p['section1_h2'])}</h2>
       <p>{esc(p['section1_p'])}</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-3">
       <div class="property-card">
         <div class="property-media media-farm">{esc(p['farm_card_title'])}</div>
         <div class="property-body">
@@ -297,6 +314,15 @@ def render_home(lang, c):
           <p>{esc(p['hotel_card_text'])}</p>
           {tags(p['hotel_tags'])}
           <a href="hotel.html" class="btn btn-solid">{esc(p['hotel_cta'])}</a>
+        </div>
+      </div>
+      <div class="property-card">
+        <div class="property-media media-farmpark">{esc(p['farmpark_card_title'])}</div>
+        <div class="property-body">
+          <h3>{esc(p['farmpark_card_title'])}</h3>
+          <p>{esc(p['farmpark_card_text'])}</p>
+          {tags(p['farmpark_tags'])}
+          <a href="{p['farmpark_url']}" target="_blank" rel="noopener" class="btn btn-solid">{esc(p['farmpark_cta'])}</a>
         </div>
       </div>
     </div>
@@ -331,7 +357,7 @@ def render_home(lang, c):
       <span class="eyebrow-dark">{esc(p['locations_eyebrow'])}</span>
       <h2>{esc(p['locations_h2'])}</h2>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-3">
       <div class="card">
         <h3>{esc(p['loc_farm_title'])}</h3>
         <p class="detail">{esc(p['loc_farm_address'])}</p>
@@ -343,6 +369,12 @@ def render_home(lang, c):
         <p class="detail">{esc(p['loc_hotel_address'])}</p>
         <p>{esc(p['loc_hotel_note'])}</p>
         <a href="hotel.html">{esc(p['loc_link'])}</a>
+      </div>
+      <div class="card">
+        <h3>{esc(p['loc_farmpark_title'])}</h3>
+        <p class="detail">{esc(p['loc_farmpark_address'])}</p>
+        <p>{esc(p['loc_farmpark_note'])}</p>
+        <a href="{p['farmpark_url']}" target="_blank" rel="noopener">{esc(p['loc_link'])}</a>
       </div>
     </div>
   </div>
@@ -471,7 +503,7 @@ def render_farm(lang, c):
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   "name": "BIO Farma & Penzión Zlatý Hýľ",
-  "address": {{"@type": "PostalAddress", "streetAddress": "Nováčany 145", "addressCountry": "SK"}},
+  "address": {{"@type": "PostalAddress", "streetAddress": "Nováčany 145", "addressRegion": "Košice-okolie", "addressCountry": "SK"}},
   "telephone": "{CONTACT_PHONES[0]}",
   "email": "{CONTACT_EMAIL}",
   "url": "{url_for(lang, 'farm')}",
@@ -494,6 +526,8 @@ def render_hotel(lang, c):
     <p class="lead">{esc(p['hero_lead'])}</p>
     <div class="hero-actions">
       <a href="{book_href}" class="btn btn-gold"{book_target}>{esc(p['cta_book'])}</a>
+      <a href="contact.html" class="btn btn-outline">{esc(p['cta_wellness'])}</a>
+      <a href="contact.html" class="btn btn-outline">{esc(p['cta_gift'])}</a>
     </div>
   </div>
 </section>
@@ -543,7 +577,7 @@ def render_hotel(lang, c):
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   "name": "BIO Hotel & Wellness Zlatý Hýľ",
-  "address": {{"@type": "PostalAddress", "streetAddress": "Hýľov 157", "addressCountry": "SK"}},
+  "address": {{"@type": "PostalAddress", "streetAddress": "Hýľov 157", "addressRegion": "Košice-okolie", "addressCountry": "SK"}},
   "telephone": "{CONTACT_PHONES[1]}",
   "email": "{CONTACT_EMAIL}",
   "url": "{url_for(lang, 'hotel')}",

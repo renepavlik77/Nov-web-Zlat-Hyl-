@@ -20,7 +20,11 @@
     "address": "Nováčany 145 · Hýľov 157",
     "copyright_suffix": "BIO Resort Zlatý Hýľ — niezależna strona fanowska.",
     "privacy": "Ochrona danych osobowych",
-    "official_label": "Oficjalna strona:"
+    "official_label": "Oficjalna strona:",
+    "social_heading": "Obserwuj nas",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_tripadvisor": "Tripadvisor"
   },
   "pages": {
     "home": {
@@ -42,6 +46,11 @@
       "hotel_card_text": "35 pokoi i apartamentów, łóżka marek Hästens i Hypnos, kryty basen, sauny, jacuzzi i fitness. Restauracja à la carte oparta na produktach ekologicznych z własnej farmy.",
       "hotel_tags": ["Wellness i Spa", "Ekologiczne śniadania", "Restauracja", "Relaks"],
       "hotel_cta": "Więcej o hotelu i wellness",
+      "farmpark_card_title": "BIO Farm Park",
+      "farmpark_card_text": "Trzecia część rodziny Zlatý Hýľ — rodzinny park rozrywki. Szczegóły na razie znajdziesz na osobnej stronie biofarmpark.sk.",
+      "farmpark_tags": ["Osobna marka", "Rodziny z dziećmi"],
+      "farmpark_cta": "Przejdź na biofarmpark.sk",
+      "farmpark_url": "https://biofarmpark.sk",
       "stats": [
         {"num": "2006", "label": "Rok przystąpienia do programu rolnictwa ekologicznego"},
         {"num": "520 ha", "label": "Własna ziemia z naciskiem na produkcję zwierzęcą"},
@@ -57,13 +66,16 @@
       ],
       "quote": "Naszym celem jest, aby każdy gość zabrał do domu nie tylko wrażenia, ale i smak prawdziwego, uczciwego jedzenia z farmy.",
       "locations_eyebrow": "Gdzie nas znajdziesz",
-      "locations_h2": "Dwie lokalizacje w Rudawach Słowackich",
+      "locations_h2": "Trzy lokalizacje w powiecie Košice-okolie",
       "loc_farm_title": "BIO Farma i Pensjonat",
-      "loc_farm_address": "Nováčany 145",
+      "loc_farm_address": "Nováčany 145, powiat Košice-okolie",
       "loc_farm_note": "Nocleg od 35 € / os., śniadanie 9 € / os.",
       "loc_hotel_title": "BIO Hotel i Wellness",
-      "loc_hotel_address": "Hýľov 157",
-      "loc_hotel_note": "W pełni wyposażone pokoje i apartamenty, wellness wliczony w cenę noclegu.",
+      "loc_hotel_address": "Hýľov 157, powiat Košice-okolie",
+      "loc_hotel_note": "Zaledwie 10 km od Bio farmy — w pełni wyposażone pokoje i apartamenty, wellness wliczony w cenę noclegu.",
+      "loc_farmpark_title": "BIO Farm Park",
+      "loc_farmpark_address": "biofarmpark.sk",
+      "loc_farmpark_note": "Rodzinny park rozrywki — osobna strona biofarmpark.sk.",
       "loc_link": "Zobacz szczegóły →"
     },
     "about": {
@@ -126,11 +138,13 @@
     },
     "hotel": {
       "title": "BIO Hotel i Wellness — BIO Resort Zlatý Hýľ",
-      "description": "BIO Hotel & Wellness Zlatý Hýľ w Hýľovie — 35 pokoi, łóżka Hästens i Hypnos, kryty basen, sauny, jacuzzi, fitness i restauracja à la carte oparta na produktach ekologicznych.",
-      "hero_eyebrow": "Hýľov 157",
+      "description": "Zaledwie 10 km od Bio farmy, luksusowy Bio Hotel & Wellness Zlatý Hýľ**** — w pełni wyposażone pokoje i apartamenty, restauracja à la carte, lobby bar, winoteka, fitness.",
+      "hero_eyebrow": "Hýľov 157, powiat Košice-okolie",
       "hero_h1": "BIO Hotel i Wellness — spokój wśród lasów",
-      "hero_lead": "Otoczony lasami Rudaw Słowackich, zaledwie 16 km od Koszyc. 35 pokoi i apartamentów różnych kategorii, strefa wellness oraz restauracja oparta na produktach ekologicznych z własnej farmy.",
+      "hero_lead": "Zaledwie 10 km od Bio farmy, otoczony lasami Rudaw Słowackich. W pełni wyposażone pokoje i apartamenty, restauracja à la carte, lobby bar, winoteka, fitness oraz strefa wellness oparta na produktach ekologicznych z własnej farmy.",
       "cta_book": "Zarezerwuj pobyt",
+      "cta_wellness": "Zarezerwuj wellness",
+      "cta_gift": "Kup bon podarunkowy",
       "stay_eyebrow": "Nocleg",
       "stay_h2": "35 pokoi i apartamentów dla jakościowego snu",
       "stay_p": "Wszystkie pokoje i apartamenty są w pełni wyposażone i oferują jakościowy sen na luksusowych łóżkach marek Hästens i Hypnos. W cenie pobytu znajduje się bogate ekologiczne śniadanie w formie bufetu oraz nieograniczony dostęp do strefy wellness & spa i fitness.",

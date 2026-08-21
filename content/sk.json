@@ -20,7 +20,11 @@
     "address": "Nováčany 145 · Hýľov 157",
     "copyright_suffix": "BIO Resort Zlatý Hýľ — nezávislý fanúšikovský web.",
     "privacy": "Ochrana osobných údajov",
-    "official_label": "Oficiálna stránka:"
+    "official_label": "Oficiálna stránka:",
+    "social_heading": "Sledujte nás",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_tripadvisor": "Tripadvisor"
   },
   "pages": {
     "home": {
@@ -42,6 +46,11 @@
       "hotel_card_text": "35 izieb a apartmánov, postele Hästens a Hypnos, vnútorný bazén, sauny, jacuzzi a fitness. À la carte reštaurácia na báze bio surovín z vlastnej farmy.",
       "hotel_tags": ["Wellness & Spa", "Bio raňajky", "Reštaurácia", "Relax"],
       "hotel_cta": "Viac o hoteli a wellness",
+      "farmpark_card_title": "BIO Farm Park",
+      "farmpark_card_text": "Tretia časť rodiny Zlatý Hýľ — zábavno-náučný areál. Aktuálny obsah nájdete zatiaľ na samostatnej stránke biofarmpark.sk.",
+      "farmpark_tags": ["Samostatná značka", "Rodiny s deťmi"],
+      "farmpark_cta": "Prejsť na biofarmpark.sk",
+      "farmpark_url": "https://biofarmpark.sk",
       "stats": [
         {"num": "2006", "label": "Rok vstupu do programu ekologického poľnohospodárstva"},
         {"num": "520 ha", "label": "Vlastná pôda s dôrazom na živočíšnu výrobu"},
@@ -57,13 +66,16 @@
       ],
       "quote": "Naším cieľom je, aby si každý hosť odniesol domov nielen zážitok, ale aj chuť skutočného, poctivého jedla z farmy.",
       "locations_eyebrow": "Kde nás nájdete",
-      "locations_h2": "Dve lokality v Slovenskom rudohorí",
+      "locations_h2": "Tri miesta v okrese Košice-okolie",
       "loc_farm_title": "BIO Farma & Penzión",
-      "loc_farm_address": "Nováčany 145",
+      "loc_farm_address": "Nováčany 145, okres Košice-okolie",
       "loc_farm_note": "Ubytovanie od 35 € / osoba, raňajky 9 € / osoba.",
       "loc_hotel_title": "BIO Hotel & Wellness",
-      "loc_hotel_address": "Hýľov 157",
-      "loc_hotel_note": "Plne vybavené izby a apartmány, wellness zahrnutý v cene ubytovania.",
+      "loc_hotel_address": "Hýľov 157, okres Košice-okolie",
+      "loc_hotel_note": "Iba 10 km od Bio farmy — plne vybavené izby a apartmány, wellness zahrnutý v cene ubytovania.",
+      "loc_farmpark_title": "BIO Farm Park",
+      "loc_farmpark_address": "biofarmpark.sk",
+      "loc_farmpark_note": "Zábavno-náučný areál, samostatná stránka biofarmpark.sk.",
       "loc_link": "Zobraziť detail →"
     },
     "about": {
@@ -126,11 +138,13 @@
     },
     "hotel": {
       "title": "BIO Hotel & Wellness — BIO Resort Zlatý Hýľ",
-      "description": "BIO Hotel & Wellness Zlatý Hýľ v Hýľove — 35 izieb, postele Hästens a Hypnos, vnútorný bazén, sauny, jacuzzi, fitness a à la carte reštaurácia na báze bio surovín.",
-      "hero_eyebrow": "Hýľov 157",
+      "description": "Iba 10 km od Bio farmy, luxusný Bio Hotel & Wellness Zlatý Hýľ**** — plne vybavené izby a apartmány, à la carte reštaurácia, lobby bar, vináreň, fitness.",
+      "hero_eyebrow": "Hýľov 157, okres Košice-okolie",
       "hero_h1": "BIO Hotel & Wellness — pokoj uprostred lesov",
-      "hero_lead": "Obklopený lesmi Slovenského rudohoria, len 16 km od Košíc. 35 izieb a apartmánov rôznych kategórií, wellness zóna a reštaurácia postavená na bio produktoch z vlastnej farmy.",
+      "hero_lead": "Iba 10 km od Bio farmy, obklopený lesmi Slovenského rudohoria. Plne vybavené izby a apartmány, à la carte reštaurácia, lobby bar, vináreň, fitness a wellness zóna postavená na bio produktoch z vlastnej farmy.",
       "cta_book": "Rezervovať pobyt",
+      "cta_wellness": "Rezervovať wellness",
+      "cta_gift": "Kúpiť darček",
       "stay_eyebrow": "Ubytovanie",
       "stay_h2": "35 izieb a apartmánov pre kvalitný spánok",
       "stay_p": "Všetky izby a apartmány sú plne vybavené a ponúkajú kvalitný spánok na luxusných posteliach značiek Hästens a Hypnos. Súčasťou ubytovania sú bohaté bio raňajky formou bufetu a neobmedzený prístup do wellness & spa a fitness zóny.",

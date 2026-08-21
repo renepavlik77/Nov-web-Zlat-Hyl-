@@ -20,7 +20,11 @@
     "address": "Nováčany 145 · Hýľov 157",
     "copyright_suffix": "BIO Resort Zlatý Hýľ — független rajongói weboldal.",
     "privacy": "Adatvédelem",
-    "official_label": "Hivatalos weboldal:"
+    "official_label": "Hivatalos weboldal:",
+    "social_heading": "Kövessen minket",
+    "social_facebook": "Facebook",
+    "social_instagram": "Instagram",
+    "social_tripadvisor": "Tripadvisor"
   },
   "pages": {
     "home": {
@@ -42,6 +46,11 @@
       "hotel_card_text": "35 szoba és apartman, Hästens és Hypnos ágyak, beltéri medence, szaunák, jacuzzi és fitnesz. À la carte étterem a saját farmról származó bio alapanyagokból.",
       "hotel_tags": ["Wellness és Spa", "Bio reggeli", "Étterem", "Pihenés"],
       "hotel_cta": "Több információ a hotelről és wellnessről",
+      "farmpark_card_title": "BIO Farm Park",
+      "farmpark_card_text": "A Zlatý Hýľ család harmadik része — egy élményparki, családi szórakoztató terület. A részletekért egyelőre látogasson el a biofarmpark.sk önálló oldalra.",
+      "farmpark_tags": ["Önálló márka", "Családok gyerekekkel"],
+      "farmpark_cta": "Tovább a biofarmpark.sk oldalra",
+      "farmpark_url": "https://biofarmpark.sk",
       "stats": [
         {"num": "2006", "label": "Az ökológiai gazdálkodási programba lépés éve"},
         {"num": "520 ha", "label": "Saját föld, elsősorban állattenyésztésre"},
@@ -57,13 +66,16 @@
       ],
       "quote": "Célunk, hogy minden vendégünk ne csak élményt, hanem a valódi, tisztességes farmi étel ízét is hazavigye.",
       "locations_eyebrow": "Hol találhat minket",
-      "locations_h2": "Két helyszín a Szlovák Érchegységben",
+      "locations_h2": "Három helyszín a Kassa-vidéki járásban",
       "loc_farm_title": "BIO Farm és Panzió",
-      "loc_farm_address": "Nováčany 145",
+      "loc_farm_address": "Nováčany 145, Kassa-vidéki járás",
       "loc_farm_note": "Szállás 35 € / fő ártól, reggeli 9 € / fő.",
       "loc_hotel_title": "BIO Hotel és Wellness",
-      "loc_hotel_address": "Hýľov 157",
-      "loc_hotel_note": "Teljesen felszerelt szobák és apartmanok, a wellness a szállás árában.",
+      "loc_hotel_address": "Hýľov 157, Kassa-vidéki járás",
+      "loc_hotel_note": "Mindössze 10 km-re a Bio farmtól — teljesen felszerelt szobák és apartmanok, a wellness a szállás árában.",
+      "loc_farmpark_title": "BIO Farm Park",
+      "loc_farmpark_address": "biofarmpark.sk",
+      "loc_farmpark_note": "Élményparki, családi szórakoztató terület — önálló weboldal: biofarmpark.sk.",
       "loc_link": "Részletek megtekintése →"
     },
     "about": {
@@ -126,11 +138,13 @@
     },
     "hotel": {
       "title": "BIO Hotel és Wellness — BIO Resort Zlatý Hýľ",
-      "description": "BIO Hotel & Wellness Zlatý Hýľ Hýľovban — 35 szoba, Hästens és Hypnos ágyak, beltéri medence, szaunák, jacuzzi, fitnesz és à la carte étterem bio alapanyagokból.",
-      "hero_eyebrow": "Hýľov 157",
+      "description": "Mindössze 10 km-re a Bio farmtól, a luxus Bio Hotel & Wellness Zlatý Hýľ**** — teljesen felszerelt szobák és apartmanok, à la carte étterem, lobbibár, borbár, fitnesz.",
+      "hero_eyebrow": "Hýľov 157, Kassa-vidéki járás",
       "hero_h1": "BIO Hotel és Wellness — nyugalom az erdő ölelésében",
-      "hero_lead": "A Szlovák Érchegység erdeivel körülvéve, mindössze 16 km-re Kassától. 35 különböző kategóriájú szoba és apartman, wellness részleg és a saját farmról származó bio alapanyagokra épülő étterem.",
+      "hero_lead": "Mindössze 10 km-re a Bio farmtól, a Szlovák Érchegység erdeivel körülvéve. Teljesen felszerelt szobák és apartmanok, à la carte étterem, lobbibár, borbár, fitnesz és a saját farmról származó bio alapanyagokra épülő wellness részleg.",
       "cta_book": "Foglaljon szállást",
+      "cta_wellness": "Wellness foglalása",
+      "cta_gift": "Ajándékutalvány vásárlása",
       "stay_eyebrow": "Szállás",
       "stay_h2": "35 szoba és apartman a minőségi alvásért",
       "stay_p": "Minden szoba és apartman teljesen felszerelt, és minőségi alvást kínál a luxus Hästens és Hypnos ágyakon. A tartózkodás részét képezi a gazdag bio büféreggeli, valamint a korlátlan hozzáférés a wellness & spa és fitnesz részleghez.",
