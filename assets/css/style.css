@@ -103,26 +103,59 @@ img { max-width: 100%; display: block; }
   letter-spacing: 0.04em;
 }
 
+nav.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
 nav.main-nav ul {
   list-style: none;
   display: flex;
-  gap: 1.6rem;
+  gap: 1.1rem;
   margin: 0;
   padding: 0;
 }
 
 nav.main-nav a {
   font-family: "Trebuchet MS", sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   color: var(--ink-900);
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 
 nav.main-nav a:hover,
 nav.main-nav a[aria-current="page"] {
   color: var(--green-900);
   border-bottom-color: var(--gold-500);
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.lang-switch a {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 0.74rem;
+  color: var(--brown-500);
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.lang-switch a:hover {
+  background: var(--cream-200);
+  color: var(--green-900);
+}
+
+.lang-switch a[aria-current="true"] {
+  color: var(--green-900);
+  font-weight: bold;
+  background: var(--cream-200);
 }
 
 .nav-toggle {
@@ -535,8 +568,12 @@ footer.site-footer {
   nav.main-nav.open { display: block; }
   nav.main-nav ul {
     flex-direction: column;
-    padding: 1rem 1.5rem 1.5rem;
+    padding: 1rem 1.5rem 0;
     gap: 0.9rem;
+  }
+  .lang-switch {
+    padding: 1rem 1.5rem 1.5rem;
+    flex-wrap: wrap;
   }
   .nav-toggle { display: inline-flex; }
   .header-cta { display: none; }

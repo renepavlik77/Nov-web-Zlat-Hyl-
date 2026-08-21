@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://renepavlik77.github.io/Nov-web-Zlat-Hyl-/sitemap.xml
