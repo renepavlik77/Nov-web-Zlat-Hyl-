@@ -47,7 +47,15 @@ nie samostatná URL) · ⏳ = potvrdené menu, čaká na reálny obsah.
 - Aktivity v okolí ⏳
 - Kontakt ✅ (spoločná stránka /kontakt/)
 
-## BIO Farm Park (/biofarmpark/) ⏳ — zatiaľ len "pripravujeme" stub
+## BIO Farm Park (/biofarmpark/) ⏳ — zatiaľ len "pripravujeme" stub, reálne menu:
+- Úvod ✅ (bude obsah domovskej sekcie)
+- O farme ⏳
+- Zvieratká ⏳
+- Atrakcie ⏳
+- Galéria ⏳
+- Blog ⏳
+- Cenník ⏳
+- Kontakt (pravdepodobne) ⏳ — posledná položka bola odseknutá na screenshote, over
 
 ## Kontakt (/kontakt/) ✅
 
