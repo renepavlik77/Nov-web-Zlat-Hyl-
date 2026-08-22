@@ -544,12 +544,22 @@ def render_farm(c):
     <h1>{esc(p['hero_h1'])}</h1>
     <p class="lead">{esc(p['hero_lead'])}</p>
     <div class="hero-actions">
+      <a href="{link(page, 'about')}" class="btn btn-outline">{esc(p['cta_more'])}</a>
       <a href="{book_href}" class="btn btn-gold"{book_target}>{esc(p['cta_book'])}</a>
     </div>
   </div>
 </section>
 
 <section>
+  <div class="container">
+    <div class="section-head">
+      <h2>{esc(p['intro_h2'])}</h2>
+      <p>{esc(p['intro_p'])}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow-dark">{esc(p['pricing_eyebrow'])}</span>
@@ -561,7 +571,7 @@ def render_farm(c):
   </div>
 </section>
 
-<section class="section-alt">
+<section>
   <div class="container">
     <div class="section-head">
       <span class="eyebrow-dark">{esc(p['amenities_eyebrow'])}</span>
