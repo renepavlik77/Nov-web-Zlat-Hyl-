@@ -1,19 +1,36 @@
-// BIO Resort Zlatý Hýľ — mobilné menu + drobné UI správanie
+// BIO Resort Zlatý Hýľ — mobilné/plnoobrazovkové menu + drobné UI správanie
 document.addEventListener("DOMContentLoaded", function () {
-  var toggle = document.querySelector(".nav-toggle");
+  var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".main-nav");
+  var closeBtn = document.querySelector(".nav-close");
+
+  function openNav() {
+    nav.classList.add("open");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeNav() {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
-      var isOpen = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (nav.classList.contains("open")) {
+        closeNav();
+      } else {
+        openNav();
+      }
     });
 
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeNav);
+    }
+
     nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeNav);
     });
   }
 
@@ -29,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  var year = document.querySelector("#current-year");
+  var year = document.querySelector(".current-year");
   if (year) {
     year.textContent = new Date().getFullYear();
   }

@@ -78,6 +78,21 @@ GTM_CONTAINER_ID = "GTM-TFXRBG9D"
 # reálne Pixel ID, keď ho prevádzkovateľ založí/potvrdí (nevymýšľame ID naslepo).
 META_PIXEL_ID = None
 
+# Jednoduchá vlastná kresba vtáka (hýľ) v štýle loga zo screenshotov — priama
+# aproximácia, NIE kópia skutočného loga (to nemáme k dispozícii ako súbor).
+BIRD_SVG = """<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M14 40c4-14 16-24 30-22-3 2-5 5-5 9 6 1 10 5 11 10-3-1-6-1-8 1 2 5 1 11-3 15-3-6-9-9-15-9-7 0-13 3-16 8 0-5 2-9 6-12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="36" cy="24" r="1.6" fill="currentColor"/>
+</svg>"""
+
+# Pevná spodná akčná lišta — podľa reálneho vzoru zo screenshotov (4 rýchle akcie).
+ACTION_BAR_ITEMS = [
+    ("📅", "cta_book"),
+    ("🌺", "cta_wellness_short"),
+    ("🎁", "cta_gift_short"),
+    ("✉️", "cta_contact_short"),
+]
+
 
 def load_languages():
     langs = {}
@@ -160,6 +175,9 @@ def render_head(page, c):
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{ap}assets/css/style.css">"""
 
 
@@ -193,19 +211,28 @@ def render_header(page, c):
         links.append(f'<li><a href="{link(page, key)}"{active}>{esc(nav[key])}</a></li>')
     return f"""<header class="site-header">
   <div class="header-inner">
-    <a href="{link(page, 'home')}" class="brand">
-      <span class="brand-mark">ZH</span>
-      <span>BIO Resort<br><small>ZLATÝ HÝĽ</small></span>
-    </a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
-    <nav class="main-nav">
-      <ul>
-        {''.join(links)}
-      </ul>
-    </nav>
-    <a href="{link(page, 'contact')}" class="header-cta">{esc(c['cta_book'])}</a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+      <span class="bars"><span></span><span></span><span></span></span>
+      <span>Menu</span>
+    </button>
+    <a href="{link(page, 'home')}" class="brand-icon" aria-label="BIO Resort Zlatý Hýľ">{BIRD_SVG}</a>
   </div>
+  <nav class="main-nav" id="main-nav">
+    <button class="nav-close" aria-label="Zavrieť menu">&times;</button>
+    <ul>
+      {''.join(links)}
+    </ul>
+  </nav>
 </header>"""
+
+
+def render_action_bar(page, c):
+    items = []
+    for icon, key in ACTION_BAR_ITEMS:
+        items.append(
+            f'<a href="{link(page, "contact")}"><span class="action-icon">{icon}</span><span>{esc(c[key])}</span></a>'
+        )
+    return f'<div class="action-bar">{"".join(items)}</div>'
 
 
 def render_footer(page, c):
@@ -226,7 +253,7 @@ def render_footer(page, c):
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="{link(page, 'home')}" class="brand" style="color:#f8f4ea"><span class="brand-mark">ZH</span><span>BIO Resort<br><small style="color:#c8a24a">ZLATÝ HÝĽ</small></span></a>
+        <a href="{link(page, 'home')}" class="footer-brand-link"><span class="footer-brand-icon">{BIRD_SVG}</span><span>Zlatý Hýľ<br><small>Bio Resort</small></span></a>
         <p>{esc(f['tagline'])}</p>
         {social_html}
       </div>
@@ -271,7 +298,7 @@ def render_cookie_banner(c):
   <div class="cookie-banner-inner">
     <p>{esc(f.get('cookie_text', 'Používame súbory cookie na meranie návštevnosti a zlepšovanie webu.'))}</p>
     <div class="cookie-actions">
-      <button type="button" class="btn btn-outline" id="cookie-reject" style="border-color:var(--green-700);color:var(--green-700) !important;">{esc(f.get('cookie_reject', 'Odmietnuť'))}</button>
+      <button type="button" class="btn btn-outline" id="cookie-reject">{esc(f.get('cookie_reject', 'Odmietnuť'))}</button>
       <button type="button" class="btn btn-solid" id="cookie-accept">{esc(f.get('cookie_accept', 'Prijať'))}</button>
     </div>
   </div>
@@ -282,6 +309,7 @@ def wrap_page(page, c, body, jsonld=""):
     head = render_head(page, c)
     header = render_header(page, c)
     footer = render_footer(page, c)
+    action_bar = render_action_bar(page, c)
     cookie_banner = render_cookie_banner(c)
     notice = esc(c["notice_banner"])
     ap = assets_prefix(page)
@@ -303,6 +331,8 @@ def wrap_page(page, c, body, jsonld=""):
 {footer}
 
 {cookie_banner}
+
+{action_bar}
 
 <script src="{ap}assets/js/main.js"></script>
 <script src="{ap}assets/js/consent.js"></script>
@@ -335,6 +365,11 @@ def render_home(c):
     )
     body = f"""<section class="hero">
   <div class="hero-inner">
+    <div class="brand-wordmark">
+      {BIRD_SVG}
+      <p class="name">Zlatý Hýľ</p>
+      <p class="sub">Bio Resort</p>
+    </div>
     <span class="eyebrow">{esc(p['hero_eyebrow'])}</span>
     <h1>{esc(p['hero_h1'])}</h1>
     <p class="lead">{esc(p['hero_lead'])}</p>
@@ -354,31 +389,31 @@ def render_home(c):
     </div>
     <div class="grid grid-3">
       <div class="property-card">
-        <div class="property-media media-farm">{esc(p['farm_card_title'])}</div>
         <div class="property-body">
           <h3>{esc(p['farm_card_title'])}</h3>
           <p>{esc(p['farm_card_text'])}</p>
           {tags(p['farm_tags'])}
-          <a href="{link(page, 'farm')}" class="btn btn-solid">{esc(p['farm_cta'])}</a>
+          <a href="{link(page, 'farm')}" class="btn btn-gold">Vstúpiť</a>
         </div>
+        <div class="property-photo media-farm"></div>
       </div>
       <div class="property-card">
-        <div class="property-media media-hotel">{esc(p['hotel_card_title'])}</div>
         <div class="property-body">
           <h3>{esc(p['hotel_card_title'])}</h3>
           <p>{esc(p['hotel_card_text'])}</p>
           {tags(p['hotel_tags'])}
-          <a href="{link(page, 'hotel')}" class="btn btn-solid">{esc(p['hotel_cta'])}</a>
+          <a href="{link(page, 'hotel')}" class="btn btn-gold">Vstúpiť</a>
         </div>
+        <div class="property-photo media-hotel"></div>
       </div>
       <div class="property-card">
-        <div class="property-media media-farmpark">{esc(p['farmpark_card_title'])}</div>
         <div class="property-body">
           <h3>{esc(p['farmpark_card_title'])}</h3>
           <p>{esc(p['farmpark_card_text'])}</p>
           {tags(p['farmpark_tags'])}
-          <a href="{link(page, 'farmpark')}" class="btn btn-solid">{esc(p['farmpark_cta'])}</a>
+          <a href="{link(page, 'farmpark')}" class="btn btn-gold">Vstúpiť</a>
         </div>
+        <div class="property-photo media-farmpark"></div>
       </div>
     </div>
   </div>
@@ -551,7 +586,7 @@ def render_farm(c):
     </div>
     <div class="hero-actions" style="justify-content:center;margin-top:0;">
       <a href="{link(page, 'hotel')}" class="btn btn-solid">{esc(p['cta_hotel'])}</a>
-      <a href="{link(page, 'contact')}" class="btn btn-outline" style="border-color:var(--green-700);color:var(--green-700) !important;">{esc(p['cta_contact'])}</a>
+      <a href="{link(page, 'contact')}" class="btn btn-outline">{esc(p['cta_contact'])}</a>
     </div>
   </div>
 </section>"""
@@ -753,7 +788,7 @@ def render_contact(c):
           </div>
           <div><label for="message">{esc(p['form_message'])}</label><textarea id="message" name="message" rows="5" required></textarea></div>
           <button type="submit" class="btn btn-solid" style="justify-self:start;">{esc(p['form_submit'])}</button>
-          <p class="form-note form-success" style="display:none;color:var(--green-700);">{esc(p['form_success'])}</p>
+          <p class="form-note form-success" style="display:none;color:var(--gold-500);">{esc(p['form_success'])}</p>
           <p class="form-note">{esc(p['form_note'])}</p>
         </form>
       </div>
