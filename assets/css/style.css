@@ -540,6 +540,56 @@ footer.site-footer {
 
 .footer-bottom a { color: rgba(248,244,234,0.75); }
 
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: var(--green-900);
+  color: var(--cream-100);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+}
+
+.cookie-banner-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cookie-banner-inner p {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 640px;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.cookie-actions .btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .cookie-banner-inner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .cookie-actions {
+    justify-content: center;
+  }
+}
+
 .notice-banner {
   background: var(--gold-500);
   color: var(--green-900);

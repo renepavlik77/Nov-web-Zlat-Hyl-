@@ -6,6 +6,7 @@
     "about": "O nás",
     "farm": "BIO Farma & Penzión",
     "hotel": "BIO Hotel & Wellness",
+    "farmpark": "BIO Farm Park",
     "gastro": "Gastronómia",
     "contact": "Kontakt"
   },
@@ -24,7 +25,10 @@
     "social_heading": "Sledujte nás",
     "social_facebook": "Facebook",
     "social_instagram": "Instagram",
-    "social_tripadvisor": "Tripadvisor"
+    "social_tripadvisor": "Tripadvisor",
+    "cookie_text": "Používame súbory cookie na meranie návštevnosti a zlepšovanie webu. Svoju voľbu môžete kedykoľvek zmeniť.",
+    "cookie_accept": "Prijať všetky",
+    "cookie_reject": "Odmietnuť"
   },
   "pages": {
     "home": {
@@ -47,10 +51,9 @@
       "hotel_tags": ["Wellness & Spa", "Bio raňajky", "Reštaurácia", "Relax"],
       "hotel_cta": "Viac o hoteli a wellness",
       "farmpark_card_title": "BIO Farm Park",
-      "farmpark_card_text": "Tretia časť rodiny Zlatý Hýľ — zábavno-náučný areál. Aktuálny obsah nájdete zatiaľ na samostatnej stránke biofarmpark.sk.",
-      "farmpark_tags": ["Samostatná značka", "Rodiny s deťmi"],
-      "farmpark_cta": "Prejsť na biofarmpark.sk",
-      "farmpark_url": "https://biofarmpark.sk",
+      "farmpark_card_text": "Tretia časť rodiny Zlatý Hýľ — zábavno-náučný areál. Obsah tejto sekcie sa pripravuje.",
+      "farmpark_tags": ["Súčasť resortu", "Rodiny s deťmi"],
+      "farmpark_cta": "Viac o BIO Farm Parku",
       "stats": [
         {"num": "2006", "label": "Rok vstupu do programu ekologického poľnohospodárstva"},
         {"num": "520 ha", "label": "Vlastná pôda s dôrazom na živočíšnu výrobu"},
@@ -74,8 +77,8 @@
       "loc_hotel_address": "Hýľov 157, okres Košice-okolie",
       "loc_hotel_note": "Iba 10 km od Bio farmy — plne vybavené izby a apartmány, wellness zahrnutý v cene ubytovania.",
       "loc_farmpark_title": "BIO Farm Park",
-      "loc_farmpark_address": "biofarmpark.sk",
-      "loc_farmpark_note": "Zábavno-náučný areál, samostatná stránka biofarmpark.sk.",
+      "loc_farmpark_address": "súčasť BIO Resortu Zlatý Hýľ",
+      "loc_farmpark_note": "Zábavno-náučný areál — obsah tejto sekcie sa pripravuje.",
       "loc_link": "Zobraziť detail →"
     },
     "about": {
@@ -169,6 +172,14 @@
       "gastro_p2": "Pre verejnosť je k dispozícii aj bistro a pravidelne pripravujeme zážitkové degustačné a trojchodové večere. Reštaurácia je zatvorená každý pondelok.",
       "gastro_cta": "Viac o gastronómii",
       "quote": "Wellness pre telo, bio kuchyňa pre chuťové poháriky — obe len pár krokov od izby."
+    },
+    "farmpark": {
+      "title": "BIO Farm Park — BIO Resort Zlatý Hýľ",
+      "description": "BIO Farm Park — tretia časť rodiny BIO Resort Zlatý Hýľ. Obsah tejto sekcie sa pripravuje.",
+      "hero_eyebrow": "Pripravujeme",
+      "hero_h1": "BIO Farm Park",
+      "hero_lead": "BIO Farm Park je treťou časťou rodiny BIO Resort Zlatý Hýľ, popri BIO Farme & Penzióne a BIO Hoteli & Wellness. Obsah tejto sekcie práve pripravujeme — čoskoro tu nájdete kompletné informácie.",
+      "cta_contact": "Kontaktujte nás"
     },
     "gastro": {
       "title": "Gastronómia — BIO Resort Zlatý Hýľ",
