@@ -640,6 +640,22 @@ footer.site-footer {
 .action-bar a:hover { color: var(--gold-400) !important; background: rgba(201,161,91,0.08); }
 .action-bar .action-icon { font-size: 1.25rem; }
 
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 500;
+  background: var(--gold-500);
+  color: var(--navy-900) !important;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
 .notice-banner {
   background: var(--gold-500);
   color: var(--navy-900);

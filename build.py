@@ -35,6 +35,13 @@ CONTENT_DIR = os.path.join(ROOT, "content")
 # (napr. GitHub Pages), aby canonical značky neklamali vyhľadávače.
 BASE_URL = os.environ.get("SITE_BASE_URL", "https://renepavlik77.github.io/Nov-web-Zlat-Hyl-").rstrip("/")
 
+# Kým beží len náhľad (SITE_BASE_URL nie je nastavené na skutočnú doménu),
+# web je zámerne NEindexovateľný — inak by si Google mohol zapamätať túto
+# náhľadovú adresu ako skutočnú stránku, čo by pri prechode na zlatyhyl.sk
+# spôsobilo zmätok/duplicitný obsah. Prepne sa automaticky pri nastavení
+# SITE_BASE_URL na ostrú doménu pri spustení naostro.
+IS_STAGING = "SITE_BASE_URL" not in os.environ
+
 DEFAULT_LANG = "sk"
 ACTIVE_LANGS = ["sk"]  # zámerne len slovenčina pre túto fázu — pozri poznámku vyššie
 
@@ -177,11 +184,13 @@ def render_head(page, c):
     desc = esc(p["description"])
     canonical = url_for(page)
     ap = assets_prefix(page)
+    robots_meta = '<meta name="robots" content="noindex, nofollow">\n' if IS_STAGING else ""
     return f"""<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">
+{robots_meta}<link rel="canonical" href="{canonical}">
+<link rel="icon" href="{ap}favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -349,12 +358,15 @@ def wrap_page(page, c, body, jsonld=""):
 {jsonld}</head>
 <body>
 {render_gtm_noscript()}
+<a href="#main-content" class="skip-link">Preskočiť na obsah</a>
 
 <div class="notice-banner">{notice} <a href="https://www.zlatyhyl.sk" target="_blank" rel="noopener">zlatyhyl.sk</a></div>
 
 {header}
 
+<main id="main-content">
 {body}
+</main>
 
 {footer}
 
@@ -895,10 +907,64 @@ def build_sitemap():
 
 
 def build_robots():
+    if IS_STAGING:
+        return """User-agent: *
+Disallow: /
+"""
     return f"""User-agent: *
 Allow: /
 
 Sitemap: {BASE_URL}/sitemap.xml
+"""
+
+
+def build_404(c):
+    """GitHub Pages automaticky použije /404.html pre neexistujúce adresy.
+    Žije v koreni (rovnaká hĺbka ako 'home'), preto použije jeho odkazy."""
+    page = "home"
+    robots_meta = '<meta name="robots" content="noindex, nofollow">\n' if IS_STAGING else ""
+    body = f"""<section class="hero page-hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Chyba 404</span>
+    <h1>Táto stránka neexistuje</h1>
+    <p class="lead">Adresa, ktorú hľadáte, sa nenašla — možno bola presunutá alebo preklep v odkaze.</p>
+    <div class="hero-actions">
+      <a href="{link(page, 'home')}" class="btn btn-gold">Späť na domovskú stránku</a>
+      <a href="{link(page, 'contact')}" class="btn btn-outline">Kontaktovať nás</a>
+    </div>
+  </div>
+</section>"""
+    header = render_header(page, c)
+    footer = render_footer(page, c)
+    action_bar = render_action_bar(page, c)
+    cookie_banner = render_cookie_banner(c)
+    notice = esc(c["notice_banner"])
+    return f"""<!DOCTYPE html>
+<html lang="{c['html_lang']}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stránka nenájdená (404) — BIO Resort Zlatý Hýľ</title>
+{robots_meta}<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+{render_consent_and_gtm_head()}
+</head>
+<body>
+{render_gtm_noscript()}
+<a href="#main-content" class="skip-link">Preskočiť na obsah</a>
+<div class="notice-banner">{notice} <a href="https://www.zlatyhyl.sk" target="_blank" rel="noopener">zlatyhyl.sk</a></div>
+{header}
+<main id="main-content">
+{body}
+</main>
+{footer}
+{cookie_banner}
+{action_bar}
+<script src="assets/js/main.js"></script>
+<script src="assets/js/consent.js"></script>
+</body>
+</html>
 """
 
 
@@ -928,6 +994,9 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(html)
+
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(build_404(c))
 
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(build_sitemap())
