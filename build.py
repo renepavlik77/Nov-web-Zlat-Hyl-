@@ -414,8 +414,9 @@ def render_home(c):
     <h1>{esc(p['hero_h1'])}</h1>
     <p class="lead">{esc(p['hero_lead'])}</p>
     <div class="hero-actions">
-      <a href="{link(page, 'farm')}" class="btn btn-gold">{esc(p['cta_farm'])}</a>
-      <a href="{link(page, 'hotel')}" class="btn btn-outline">{esc(p['cta_hotel'])}</a>
+      <a href="{link(page, 'hotel')}" class="btn btn-gold">{esc(p['cta_hotel'])}</a>
+      <a href="{link(page, 'farm')}" class="btn btn-outline">{esc(p['cta_farm'])}</a>
+      <a href="{link(page, 'farmpark')}" class="btn btn-outline">{esc(p['cta_farmpark'])}</a>
     </div>
   </div>
 </section>
@@ -564,8 +565,9 @@ def render_about(c):
       <p>{esc(p['cta_p'])}</p>
     </div>
     <div class="hero-actions" style="justify-content:center;margin-top:0;">
-      <a href="{link(page, 'farm')}" class="btn btn-solid">{esc(p['cta_farm'])}</a>
       <a href="{link(page, 'hotel')}" class="btn btn-solid">{esc(p['cta_hotel'])}</a>
+      <a href="{link(page, 'farm')}" class="btn btn-solid">{esc(p['cta_farm'])}</a>
+      <a href="{link(page, 'farmpark')}" class="btn btn-solid">{esc(p['cta_farmpark'])}</a>
     </div>
   </div>
 </section>"""

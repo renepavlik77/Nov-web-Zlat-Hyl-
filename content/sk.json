@@ -42,6 +42,7 @@
       "hero_lead": "Od roku 2006 hospodárime ekologicky na 520 hektároch pôdy. Ponúkame pravú chuť bio mlieka, mäsa, vajec a zeleniny z vlastnej farmy, pokojné ubytovanie a wellness obklopený lesmi Slovenského rudohoria.",
       "cta_farm": "BIO Farma & Penzión",
       "cta_hotel": "BIO Hotel & Wellness",
+      "cta_farmpark": "BIO Farm Park",
       "section1_eyebrow": "Dva svety, jedna filozofia",
       "section1_h2": "Vyberte si svoj pobyt v Zlatom Hýli",
       "section1_p": "Resort tvoria dve prepojené miesta — pôvodná rodinná BIO farma s penziónom a modernejší BIO Hotel & Wellness, obe postavené na rovnakej myšlienke: dobré jedlo, čistá príroda a pokoj pre telo aj myseľ.",
@@ -108,7 +109,8 @@
       "cta_h2": "Zažite farmu a wellness na vlastnej koži",
       "cta_p": "Vyberte si pobyt priamo na farme v Nováčanoch, alebo si oddýchnite vo wellness hoteli v Hýľove — obe miesta spája rovnaká rodinná bio filozofia.",
       "cta_farm": "BIO Farma & Penzión",
-      "cta_hotel": "BIO Hotel & Wellness"
+      "cta_hotel": "BIO Hotel & Wellness",
+      "cta_farmpark": "BIO Farm Park"
     },
     "farm": {
       "title": "BIO Farma & Penzión — BIO Resort Zlatý Hýľ",
