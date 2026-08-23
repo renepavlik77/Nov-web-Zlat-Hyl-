@@ -34,10 +34,32 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function trackEvent(name, params) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, params || {});
+    }
+  }
+
+  // GA4 udalosti: kliknutie na "Rezervovať"/"Book now" a na telefónne číslo.
+  // Element si len označí data-track="<názov_udalosti>" (voliteľne aj
+  // data-track-location a data-track-value) a sleduje sa to samo.
+  document.querySelectorAll("[data-track]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var params = {};
+      if (el.dataset.trackLocation) params.location = el.dataset.trackLocation;
+      if (el.dataset.trackValue) params.value = el.dataset.trackValue;
+      trackEvent(el.dataset.track, params);
+    });
+  });
+
   var form = document.querySelector(".contact-form");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      var interestField = form.querySelector("#property");
+      trackEvent("generate_lead", {
+        form_interest: interestField ? interestField.value : undefined,
+      });
       var note = form.querySelector(".form-success");
       if (note) {
         note.style.display = "block";

@@ -80,9 +80,17 @@ GTM_CONTAINER_ID = "GTM-TFXRBG9D"
 # GTM kontajnera vyššie, over si, že sa nepočíta duplicitne.
 GA4_MEASUREMENT_ID = "G-KXHGFTVLTN"
 
-# Meta (Facebook/Instagram) Pixel — audit nenašiel žiadny nasadený. TODO: doplniť
-# reálne Pixel ID, keď ho prevádzkovateľ založí/potvrdí (nevymýšľame ID naslepo).
+# Meta (Facebook/Instagram) Pixel — audit nenašiel žiadny nasadený. Pripravené
+# miesto: len sem vlož reálne ID (napr. "123456789012345") a spusti python3 build.py —
+# nikde inde v kóde sa nič meniť nemusí. Pixel sa načíta až po súhlase s cookies
+# (rovnako ako GA4/GTM), aby to bolo v súlade s GDPR/ePrivacy.
 META_PIXEL_ID = None
+
+# Google Ads — konverzné meranie. Pripravené miesto: len sem vlož reálne ID
+# konverzie vo formáte "AW-XXXXXXXXX" (nájdeš ho v Google Ads pod Nástroje →
+# Konverzie) a spusti python3 build.py. Zdieľa už načítaný gtag.js z GA4, takže
+# sa nič iné meniť nemusí.
+GOOGLE_ADS_ID = None
 
 # Jednoduchá vlastná kresba vtáka (hýľ) v štýle loga zo screenshotov — priama
 # aproximácia, NIE kópia skutočného loga (to nemáme k dispozícii ako súbor).
@@ -92,11 +100,12 @@ BIRD_SVG = """<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000
 </svg>"""
 
 # Pevná spodná akčná lišta — podľa reálneho vzoru zo screenshotov (4 rýchle akcie).
+# Tretia hodnota je názov GA4 udalosti, ktorá sa odošle pri kliknutí.
 ACTION_BAR_ITEMS = [
-    ("📅", "cta_book"),
-    ("🌺", "cta_wellness_short"),
-    ("🎁", "cta_gift_short"),
-    ("✉️", "cta_contact_short"),
+    ("📅", "cta_book", "reserve_click"),
+    ("🌺", "cta_wellness_short", "reserve_click"),
+    ("🎁", "cta_gift_short", "gift_click"),
+    ("✉️", "cta_contact_short", "contact_click"),
 ]
 
 
@@ -190,6 +199,8 @@ def render_head(page, c):
 def render_consent_and_gtm_head():
     """Google Consent Mode v2 — predvolené hodnoty MUSIA bežať pred GA4 aj GTM
     skriptom, inak tagy (GA4, Ads...) consent signály neuvidia."""
+    ads_config = f"gtag('config', '{GOOGLE_ADS_ID}');" if GOOGLE_ADS_ID else "// Google Ads: doplň GOOGLE_ADS_ID v build.py, potom sem automaticky pribudne gtag('config', ...)"
+    meta_pixel_id_js = META_PIXEL_ID or ""
     return f"""<script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){{dataLayer.push(arguments);}}
@@ -200,11 +211,13 @@ gtag('consent', 'default', {{
   'analytics_storage': 'denied',
   'wait_for_update': 500
 }});
+window.__META_PIXEL_ID__ = "{meta_pixel_id_js}";
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA4_MEASUREMENT_ID}"></script>
 <script>
 gtag('js', new Date());
 gtag('config', '{GA4_MEASUREMENT_ID}');
+{ads_config}
 </script>
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start': new Date().getTime(), event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_CONTAINER_ID}');</script>"""
 
@@ -239,9 +252,10 @@ def render_header(page, c):
 
 def render_action_bar(page, c):
     items = []
-    for icon, key in ACTION_BAR_ITEMS:
+    for icon, key, track_event in ACTION_BAR_ITEMS:
         items.append(
-            f'<a href="{link(page, "contact")}"><span class="action-icon">{icon}</span><span>{esc(c[key])}</span></a>'
+            f'<a href="{link(page, "contact")}" data-track="{track_event}" data-track-location="action_bar">'
+            f'<span class="action-icon">{icon}</span><span>{esc(c[key])}</span></a>'
         )
     return f'<div class="action-bar">{"".join(items)}</div>'
 
@@ -249,7 +263,10 @@ def render_action_bar(page, c):
 def render_footer(page, c):
     f = c["footer"]
     nav = c["nav"]
-    phone_links = "".join(f'<li><a href="tel:{p}">{p}</a></li>' for p in CONTACT_PHONES)
+    phone_links = "".join(
+        f'<li><a href="tel:{p}" data-track="phone_click" data-track-location="footer" data-track-value="{p}">{p}</a></li>'
+        for p in CONTACT_PHONES
+    )
     social_links = []
     if SOCIAL_FACEBOOK_URL:
         social_links.append(f'<a href="{SOCIAL_FACEBOOK_URL}" target="_blank" rel="noopener">{esc(f["social_facebook"])}</a>')
@@ -556,7 +573,7 @@ def render_farm(c):
     <p class="lead">{esc(p['hero_lead'])}</p>
     <div class="hero-actions">
       <a href="{link(page, 'about')}" class="btn btn-outline">{esc(p['cta_more'])}</a>
-      <a href="{book_href}" class="btn btn-gold"{book_target}>{esc(p['cta_book'])}</a>
+      <a href="{book_href}" class="btn btn-gold"{book_target} data-track="reserve_click" data-track-location="farm_hero">{esc(p['cta_book'])}</a>
     </div>
   </div>
 </section>
@@ -639,9 +656,9 @@ def render_hotel(c):
     <h1>{esc(p['hero_h1'])}</h1>
     <p class="lead">{esc(p['hero_lead'])}</p>
     <div class="hero-actions">
-      <a href="{book_href}" class="btn btn-gold"{book_target}>{esc(p['cta_book'])}</a>
-      <a href="{link(page, 'contact')}" class="btn btn-outline">{esc(p['cta_wellness'])}</a>
-      <a href="{link(page, 'contact')}" class="btn btn-outline">{esc(p['cta_gift'])}</a>
+      <a href="{book_href}" class="btn btn-gold"{book_target} data-track="reserve_click" data-track-location="hotel_hero">{esc(p['cta_book'])}</a>
+      <a href="{link(page, 'contact')}" class="btn btn-outline" data-track="reserve_click" data-track-location="hotel_hero_wellness">{esc(p['cta_wellness'])}</a>
+      <a href="{link(page, 'contact')}" class="btn btn-outline" data-track="gift_click" data-track-location="hotel_hero">{esc(p['cta_gift'])}</a>
     </div>
   </div>
 </section>
@@ -776,7 +793,10 @@ def render_gastro(c):
 def render_contact(c):
     p = c["pages"]["contact"]
     options = "".join(f'<option>{esc(o)}</option>' for o in p["form_interest_options"])
-    phones_html = "<br>".join(f'<a href="tel:{ph}">{ph}</a>' for ph in CONTACT_PHONES)
+    phones_html = "<br>".join(
+        f'<a href="tel:{ph}" data-track="phone_click" data-track-location="contact_page" data-track-value="{ph}">{ph}</a>'
+        for ph in CONTACT_PHONES
+    )
     body = f"""<section class="hero page-hero">
   <div class="hero-inner">
     <span class="eyebrow">{esc(p['hero_eyebrow'])}</span>
