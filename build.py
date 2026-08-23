@@ -430,21 +430,21 @@ def render_home(c):
     <div class="grid grid-3">
       <div class="property-card">
         <div class="property-body">
-          <h3>{esc(p['farm_card_title'])}</h3>
-          <p>{esc(p['farm_card_text'])}</p>
-          {tags(p['farm_tags'])}
-          <a href="{link(page, 'farm')}" class="btn btn-gold">Vstúpiť</a>
-        </div>
-        <div class="property-photo media-farm"></div>
-      </div>
-      <div class="property-card">
-        <div class="property-body">
           <h3>{esc(p['hotel_card_title'])}</h3>
           <p>{esc(p['hotel_card_text'])}</p>
           {tags(p['hotel_tags'])}
           <a href="{link(page, 'hotel')}" class="btn btn-gold">Vstúpiť</a>
         </div>
         <div class="property-photo media-hotel"></div>
+      </div>
+      <div class="property-card">
+        <div class="property-body">
+          <h3>{esc(p['farm_card_title'])}</h3>
+          <p>{esc(p['farm_card_text'])}</p>
+          {tags(p['farm_tags'])}
+          <a href="{link(page, 'farm')}" class="btn btn-gold">Vstúpiť</a>
+        </div>
+        <div class="property-photo media-farm"></div>
       </div>
       <div class="property-card">
         <div class="property-body">
@@ -489,16 +489,16 @@ def render_home(c):
     </div>
     <div class="grid grid-3">
       <div class="card">
-        <h3>{esc(p['loc_farm_title'])}</h3>
-        <p class="detail">{esc(p['loc_farm_address'])}</p>
-        <p>{esc(p['loc_farm_note'])}</p>
-        <a href="{link(page, 'farm')}">{esc(p['loc_link'])}</a>
-      </div>
-      <div class="card">
         <h3>{esc(p['loc_hotel_title'])}</h3>
         <p class="detail">{esc(p['loc_hotel_address'])}</p>
         <p>{esc(p['loc_hotel_note'])}</p>
         <a href="{link(page, 'hotel')}">{esc(p['loc_link'])}</a>
+      </div>
+      <div class="card">
+        <h3>{esc(p['loc_farm_title'])}</h3>
+        <p class="detail">{esc(p['loc_farm_address'])}</p>
+        <p>{esc(p['loc_farm_note'])}</p>
+        <a href="{link(page, 'farm')}">{esc(p['loc_link'])}</a>
       </div>
       <div class="card">
         <h3>{esc(p['loc_farmpark_title'])}</h3>
